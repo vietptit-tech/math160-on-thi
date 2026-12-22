@@ -225,7 +225,7 @@
       `
       <button class="exam-pick-btn random-pick" data-exam-id="random">
         <span class="exam-pick-title">Đề trộn ngẫu nhiên</span>
-        <span class="exam-pick-sub">20 câu ngẫu nhiên từ 100 câu</span>
+        <span class="exam-pick-sub">20 câu ngẫu nhiên từ 104 câu</span>
       </button>`;
 
     grid.querySelectorAll(".exam-pick-btn").forEach((btn) => {

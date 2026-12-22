@@ -1507,6 +1507,70 @@ window.QUESTION_BANK = [
     "explanation": "Nhân phương trình với $0$ làm mất thông tin phương trình đó, không giữ nguyên tập nghiệm."
   },
   {
+    "id": "T5-17",
+    "topic": "he-pttt",
+    "topicLabel": "Hệ PTTT (Gauss & Cramer)",
+    "difficulty": "Đề thi HNUE",
+    "source": "Đề K70 - Câu 4B (Hóa học)",
+    "stem": "Trong phân tử $M_2X$ có tổng số hạt ($p, n, e$) là $140$, số hạt mang điện nhiều hơn không mang điện là $44$. Số khối của $M$ lớn hơn $X$ là $23$; tổng số hạt trong nguyên tử $M$ nhiều hơn trong $X$ là $34$. Công thức phân tử $M_2X$ là:",
+    "options": [
+      "$\\text{K}_2\\text{O}$",
+      "$\\text{Na}_2\\text{O}$",
+      "$\\text{K}_2\\text{S}$",
+      "$\\text{Li}_2\\text{O}$"
+    ],
+    "answerIndex": 0,
+    "explanation": "Lập hệ 4 ẩn $(Z_M, N_M, Z_X, N_X)$: $\\begin{cases} 4Z_M + 2N_M + 2Z_X + N_X = 140 \\\\ 4Z_M - 2N_M + 2Z_X - N_X = 44 \\\\ Z_M + N_M - Z_X - N_X = 23 \\\\ 2Z_M + N_M - 2Z_X - N_X = 34 \\end{cases}$. Giải hệ được $Z_M=19$ ($\\text{K}$), $Z_X=8$ ($\\text{O}$) $\\Rightarrow \\text{K}_2\\text{O}$."
+  },
+  {
+    "id": "T5-18",
+    "topic": "he-pttt",
+    "topicLabel": "Hệ PTTT (Gauss & Cramer)",
+    "difficulty": "Đề thi HNUE",
+    "source": "Đề K70 (Đề 3) - Câu 4B (Hóa học)",
+    "stem": "Hòa tan hoàn toàn $13{,}4\\text{ g}$ hỗn hợp $X$ gồm $\\text{Mg, Al, Fe}$ vào $\\text{H}_2\\text{SO}_4$ đặc nóng dư thu $12{,}32\\text{ lít SO}_2$ (đktc); mặt khác cho $13{,}4\\text{ g}$ $X$ tác dụng $\\text{HCl}$ dư thu $11{,}2\\text{ lít H}_2$ (đktc). Khối lượng $(\\text{Mg}, \\text{Al}, \\text{Fe})$ lần lượt là:",
+    "options": [
+      "$(2{,}4\\text{ g};\\; 5{,}4\\text{ g};\\; 5{,}6\\text{ g})$",
+      "$(4{,}8\\text{ g};\\; 2{,}7\\text{ g};\\; 5{,}9\\text{ g})$",
+      "$(2{,}4\\text{ g};\\; 2{,}7\\text{ g};\\; 8{,}3\\text{ g})$",
+      "$(3{,}6\\text{ g};\\; 4{,}2\\text{ g};\\; 5{,}6\\text{ g})$"
+    ],
+    "answerIndex": 0,
+    "explanation": "Đặt số mol là $(x, y, z)$, hệ bảo toàn khối lượng & electron: $\\begin{cases} 24x + 27y + 56z = 13{,}4 \\\\ 2x + 3y + 3z = 2\\cdot 0{,}55 = 1{,}1 \\\\ 2x + 3y + 2z = 2\\cdot 0{,}5 = 1{,}0 \\end{cases} \\Rightarrow x=0{,}1;\\; y=0{,}2;\\; z=0{,}1 \\Rightarrow (2{,}4\\text{ g};\\; 5{,}4\\text{ g};\\; 5{,}6\\text{ g})$."
+  },
+  {
+    "id": "T5-19",
+    "topic": "he-pttt",
+    "topicLabel": "Hệ PTTT (Gauss & Cramer)",
+    "difficulty": "Vận dụng",
+    "source": "Ứng dụng Hệ PTTT (Hóa học)",
+    "stem": "Dùng hệ phương trình tuyến tính thuần nhất cân bằng phản ứng $a\\,\\text{FeS}_2 + b\\,\\text{O}_2 \\to c\\,\\text{Fe}_2\\text{O}_3 + d\\,\\text{SO}_2$. Bộ hệ số nguyên dương nhỏ nhất $(a, b, c, d)$ là:",
+    "options": [
+      "$(4, 11, 2, 8)$",
+      "$(2, 5, 1, 4)$",
+      "$(4, 10, 2, 8)$",
+      "$(2, 11, 1, 4)$"
+    ],
+    "answerIndex": 0,
+    "explanation": "Bảo toàn nguyên tố $\\text{Fe, S, O}$ cho hệ thuần nhất: $\\begin{cases} a - 2c = 0 \\\\ 2a - d = 0 \\\\ 2b - 3c - 2d = 0 \\end{cases}$. Chọn $c = 2 \\Rightarrow a = 4, d = 8, b = 11$."
+  },
+  {
+    "id": "T5-20",
+    "topic": "he-pttt",
+    "topicLabel": "Hệ PTTT (Gauss & Cramer)",
+    "difficulty": "Vận dụng",
+    "source": "Ứng dụng Hệ PTTT (Hóa học)",
+    "stem": "Dùng hệ phương trình tuyến tính cân bằng phản ứng $a\\,\\text{Cu} + b\\,\\text{HNO}_3 \\to c\\,\\text{Cu(NO}_3)_2 + d\\,\\text{NO} + e\\,\\text{H}_2\\text{O}$. Bộ hệ số nguyên dương nhỏ nhất $(a, b, c, d, e)$ là:",
+    "options": [
+      "$(3, 8, 3, 2, 4)$",
+      "$(1, 4, 1, 2, 2)$",
+      "$(3, 6, 3, 2, 3)$",
+      "$(2, 8, 2, 2, 4)$"
+    ],
+    "answerIndex": 0,
+    "explanation": "Hệ bảo toàn $\\text{Cu, H, N, O}$: $a=c$, $b=2e$, $b=2c+d$, $3b=6c+d+e$. Chọn $d=2 \\Rightarrow a=c=3, e=4, b=8$."
+  },
+  {
     "id": "T6-01",
     "topic": "so-phuc",
     "topicLabel": "Số phức (Bổ sung K76)",
