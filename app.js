@@ -208,7 +208,7 @@
     renderPracticeList();
   });
 
-  // 3. Exam Mode: Đề 1 -> Đề 5 + Đề ngẫu nhiên
+  // 3. Exam Mode: Đề 1 -> Đề 5 + Đề ngẫu nhiên (30 câu / 60 phút)
   function renderExamSelector() {
     const grid = document.getElementById("exam-selector-grid");
     const exams = window.EXAMS_LIST || [];
@@ -225,7 +225,7 @@
       `
       <button class="exam-pick-btn random-pick" data-exam-id="random">
         <span class="exam-pick-title">Đề trộn ngẫu nhiên</span>
-        <span class="exam-pick-sub">20 câu ngẫu nhiên từ 104 câu</span>
+        <span class="exam-pick-sub">30 câu · 60 phút (từ 104 câu)</span>
       </button>`;
 
     grid.querySelectorAll(".exam-pick-btn").forEach((btn) => {
@@ -243,12 +243,12 @@
     const leftovers = [];
     for (const arr of byTopic.values()) {
       const shuf = shuffleArray(arr);
-      picked.push(...shuf.slice(0, 3));
-      leftovers.push(...shuf.slice(3));
+      picked.push(...shuf.slice(0, 5));
+      leftovers.push(...shuf.slice(5));
     }
-    const need = Math.max(0, 20 - picked.length);
+    const need = Math.max(0, 30 - picked.length);
     picked.push(...shuffleArray(leftovers).slice(0, need));
-    return shuffleArray(picked).slice(0, 20).map((q) => prepareQuestion(q, false));
+    return shuffleArray(picked).slice(0, 30).map((q) => prepareQuestion(q, false));
   }
 
   function startExam(examId) {
@@ -264,7 +264,7 @@
       questions: examQuestions,
       answers: {},
       flags: new Set(),
-      secondsLeft: 30 * 60,
+      secondsLeft: 60 * 60,
       submitted: false
     };
 
@@ -291,11 +291,12 @@
     const ss = String(s % 60).padStart(2, "0");
     const el = document.getElementById("exam-timer");
     el.textContent = `${mm}:${ss}`;
-    el.classList.toggle("danger", s <= 180);
+    el.classList.toggle("danger", s <= 300);
   }
 
   function renderExamQuestions() {
     const container = document.getElementById("exam-questions-container");
+    const totalQ = examSession.questions.length;
     container.innerHTML = examSession.questions
       .map((q, idx) => {
         const chosen = examSession.answers[idx];
@@ -303,7 +304,7 @@
         return `
         <article class="q-card" id="exam-q-${idx}">
           <div class="q-meta">
-            <span class="q-tag">${examSession.title} · Câu ${idx + 1}/20 · ${q.topicLabel}</span>
+            <span class="q-tag">${examSession.title} · Câu ${idx + 1}/${totalQ} · ${q.topicLabel}</span>
             <button class="flag-btn ${flagged ? "flagged" : ""}" data-fidx="${idx}">
               ${flagged ? "★ Đã đánh dấu" : "☆ Đánh dấu"}
             </button>
@@ -384,7 +385,8 @@
     examSession.questions.forEach((q, idx) => {
       if (examSession.answers[idx] === q.correctShuffledIdx) correctCount += 1;
     });
-    const score = (correctCount * 0.5).toFixed(1);
+    const totalQ = examSession.questions.length;
+    const score = ((correctCount / totalQ) * 10).toFixed(2);
 
     document.getElementById("exam-workspace").classList.add("hidden");
     const res = document.getElementById("exam-result");
@@ -395,7 +397,7 @@
         <div>
           <div class="exam-badge">KẾT QUẢ · ${examSession.title.toUpperCase()}</div>
           <div class="score-big">${score} / 10 điểm</div>
-          <p class="muted">Đúng <strong>${correctCount}/20</strong> câu (0,5 điểm/câu)</p>
+          <p class="muted">Đúng <strong>${correctCount}/${totalQ}</strong> câu</p>
         </div>
         <div style="display:flex;gap:10px;flex-wrap:wrap;">
           <button id="btn-retake-same" class="btn-primary">Làm lại ${examSession.title}</button>

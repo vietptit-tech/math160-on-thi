@@ -636,7 +636,7 @@ body {
         <nav class="nav-tabs" role="tablist" aria-label="Chế độ học tập">
           <button class="nav-btn active" data-tab="guide" role="tab" aria-selected="true">Đề cương</button>
           <button class="nav-btn" data-tab="practice" role="tab" aria-selected="false">Luyện chuyên đề</button>
-          <button class="nav-btn" data-tab="exam" role="tab" aria-selected="false">Thi thử 30'</button>
+          <button class="nav-btn" data-tab="exam" role="tab" aria-selected="false">Thi thử 60'</button>
         </nav>
         <button id="btn-theme-toggle" class="btn-icon" aria-label="Chuyển giao diện Sáng/Tối" title="Chuyển Sáng / Tối">☀️</button>
       </div>
@@ -683,7 +683,7 @@ body {
         <div class="exam-badge">FORMAT CHUẨN HNUE MATH 160 · 104 CÂU</div>
         <h2>Bộ Đề Thi Thử Trắc Nghiệm K76</h2>
         <p class="muted">
-          Mỗi đề gồm <strong>20 câu hỏi</strong> · Thời gian <strong>30 phút</strong> · Thang điểm <strong>10 (0,5 điểm/câu)</strong> · Không máy tính cầm tay. Sau khi nộp bài có đáp án &amp; <strong>lời giải chi tiết</strong> ngay bên dưới từng câu.
+          Mỗi đề gồm <strong>30 câu hỏi</strong> · Thời gian <strong>60 phút</strong> · Thang điểm <strong>10</strong> · Không máy tính cầm tay. Sau khi nộp bài có đáp án &amp; <strong>lời giải chi tiết</strong> ngay bên dưới từng câu.
         </p>
         <div id="exam-selector-grid" class="exam-selector-grid"></div>
       </div>
@@ -692,10 +692,10 @@ body {
         <div class="exam-sticky-bar">
           <div class="timer-box">
             <span class="timer-label">Thời gian còn lại</span>
-            <span id="exam-timer" class="timer-value">30:00</span>
+            <span id="exam-timer" class="timer-value">60:00</span>
           </div>
           <div class="exam-progress-text">
-            Đã chọn: <strong id="exam-answered-count">0</strong>/20 câu
+            Đã chọn: <strong id="exam-answered-count">0</strong>/30 câu
           </div>
           <button id="btn-submit-exam" class="btn-primary">Nộp bài &amp; Chấm điểm</button>
         </div>
@@ -784,136 +784,186 @@ window.EXAMS_LIST = [
   {
     "id": "de-1",
     "title": "Đề số 1",
-    "subtitle": "20 câu · 30 phút · Chuẩn K76",
+    "subtitle": "30 câu · 60 phút · Chuẩn K76",
     "questionIds": [
       "T1-01",
       "T1-02",
       "T1-03",
+      "T1-04",
+      "T1-05",
       "T2-01",
       "T2-02",
       "T2-03",
       "T2-04",
+      "T2-05",
       "T3-01",
       "T3-02",
       "T3-03",
+      "T3-04",
+      "T3-05",
       "T4-01",
       "T4-02",
       "T4-03",
+      "T4-04",
+      "T4-05",
       "T5-01",
       "T5-02",
       "T5-03",
+      "T5-04",
+      "T5-05",
       "T6-01",
       "T6-02",
       "T6-03",
-      "T6-04"
+      "T6-04",
+      "T6-05"
     ]
   },
   {
     "id": "de-2",
     "title": "Đề số 2",
-    "subtitle": "20 câu · 30 phút · Chuẩn K76",
+    "subtitle": "30 câu · 60 phút · Chuẩn K76",
     "questionIds": [
-      "T1-04",
-      "T1-05",
       "T1-06",
-      "T2-05",
+      "T1-07",
+      "T1-08",
+      "T1-09",
+      "T1-10",
       "T2-06",
       "T2-07",
       "T2-08",
-      "T3-04",
-      "T3-05",
+      "T2-09",
+      "T2-10",
       "T3-06",
-      "T4-04",
-      "T4-05",
+      "T3-07",
+      "T3-08",
+      "T3-09",
+      "T3-10",
       "T4-06",
-      "T5-04",
-      "T5-05",
+      "T4-07",
+      "T4-08",
+      "T4-09",
+      "T4-10",
       "T5-06",
-      "T6-05",
+      "T5-07",
+      "T5-08",
+      "T5-09",
+      "T5-10",
       "T6-06",
       "T6-07",
-      "T6-08"
+      "T6-08",
+      "T6-09",
+      "T6-10"
     ]
   },
   {
     "id": "de-3",
     "title": "Đề số 3",
-    "subtitle": "20 câu · 30 phút · Chuẩn K76",
+    "subtitle": "30 câu · 60 phút · Chuẩn K76",
     "questionIds": [
-      "T1-07",
-      "T1-08",
-      "T1-09",
-      "T2-09",
-      "T2-10",
+      "T1-11",
+      "T1-12",
+      "T1-13",
+      "T1-14",
+      "T1-15",
       "T2-11",
       "T2-12",
-      "T3-07",
-      "T3-08",
-      "T3-09",
-      "T4-07",
-      "T4-08",
-      "T4-09",
-      "T5-07",
-      "T5-08",
-      "T5-09",
-      "T6-09",
-      "T6-10",
+      "T2-13",
+      "T2-14",
+      "T2-15",
+      "T3-11",
+      "T3-12",
+      "T3-13",
+      "T3-14",
+      "T3-15",
+      "T4-11",
+      "T4-12",
+      "T4-13",
+      "T4-14",
+      "T4-15",
+      "T5-11",
+      "T5-12",
+      "T5-13",
+      "T5-14",
+      "T5-15",
       "T6-11",
-      "T6-12"
+      "T6-12",
+      "T6-13",
+      "T6-14",
+      "T6-15"
     ]
   },
   {
     "id": "de-4",
     "title": "Đề số 4",
-    "subtitle": "20 câu · 30 phút · Chuẩn K76",
+    "subtitle": "30 câu · 60 phút · Chuẩn K76",
     "questionIds": [
-      "T1-10",
-      "T1-11",
-      "T1-12",
-      "T2-13",
-      "T2-14",
-      "T2-15",
+      "T1-16",
+      "T1-01",
+      "T1-02",
+      "T1-03",
+      "T1-04",
       "T2-16",
-      "T3-10",
-      "T3-11",
-      "T3-12",
-      "T4-10",
-      "T4-11",
-      "T4-12",
-      "T5-10",
-      "T5-11",
-      "T5-12",
-      "T6-13",
-      "T6-14",
-      "T6-15",
-      "T6-16"
+      "T2-17",
+      "T2-18",
+      "T2-01",
+      "T2-02",
+      "T3-16",
+      "T3-01",
+      "T3-02",
+      "T3-03",
+      "T3-04",
+      "T4-16",
+      "T4-01",
+      "T4-02",
+      "T4-03",
+      "T4-04",
+      "T5-16",
+      "T5-17",
+      "T5-18",
+      "T5-19",
+      "T5-20",
+      "T6-16",
+      "T6-17",
+      "T6-18",
+      "T6-01",
+      "T6-02"
     ]
   },
   {
     "id": "de-5",
     "title": "Đề số 5",
-    "subtitle": "20 câu · 30 phút · Chuẩn K76",
+    "subtitle": "30 câu · 60 phút · Chuẩn K76",
     "questionIds": [
-      "T1-13",
-      "T1-14",
-      "T1-15",
-      "T2-17",
-      "T2-18",
-      "T2-01",
-      "T2-02",
-      "T3-13",
-      "T3-14",
-      "T3-15",
-      "T4-13",
-      "T4-14",
-      "T4-15",
-      "T5-13",
-      "T5-14",
-      "T5-15",
-      "T6-17",
-      "T6-18",
-      "T6-01",
-      "T6-02"
+      "T1-05",
+      "T1-06",
+      "T1-07",
+      "T1-08",
+      "T1-09",
+      "T2-03",
+      "T2-04",
+      "T2-05",
+      "T2-06",
+      "T2-07",
+      "T3-05",
+      "T3-06",
+      "T3-07",
+      "T3-08",
+      "T3-09",
+      "T4-05",
+      "T4-06",
+      "T4-07",
+      "T4-08",
+      "T4-09",
+      "T5-01",
+      "T5-02",
+      "T5-03",
+      "T5-04",
+      "T5-05",
+      "T6-03",
+      "T6-04",
+      "T6-05",
+      "T6-06",
+      "T6-07"
     ]
   }
 ];
@@ -2797,7 +2847,7 @@ window.QUESTION_BANK = [
     renderPracticeList();
   });
 
-  // 3. Exam Mode: Đề 1 -> Đề 5 + Đề ngẫu nhiên
+  // 3. Exam Mode: Đề 1 -> Đề 5 + Đề ngẫu nhiên (30 câu / 60 phút)
   function renderExamSelector() {
     const grid = document.getElementById("exam-selector-grid");
     const exams = window.EXAMS_LIST || [];
@@ -2814,7 +2864,7 @@ window.QUESTION_BANK = [
       `
       <button class="exam-pick-btn random-pick" data-exam-id="random">
         <span class="exam-pick-title">Đề trộn ngẫu nhiên</span>
-        <span class="exam-pick-sub">20 câu ngẫu nhiên từ 104 câu</span>
+        <span class="exam-pick-sub">30 câu · 60 phút (từ 104 câu)</span>
       </button>`;
 
     grid.querySelectorAll(".exam-pick-btn").forEach((btn) => {
@@ -2832,12 +2882,12 @@ window.QUESTION_BANK = [
     const leftovers = [];
     for (const arr of byTopic.values()) {
       const shuf = shuffleArray(arr);
-      picked.push(...shuf.slice(0, 3));
-      leftovers.push(...shuf.slice(3));
+      picked.push(...shuf.slice(0, 5));
+      leftovers.push(...shuf.slice(5));
     }
-    const need = Math.max(0, 20 - picked.length);
+    const need = Math.max(0, 30 - picked.length);
     picked.push(...shuffleArray(leftovers).slice(0, need));
-    return shuffleArray(picked).slice(0, 20).map((q) => prepareQuestion(q, false));
+    return shuffleArray(picked).slice(0, 30).map((q) => prepareQuestion(q, false));
   }
 
   function startExam(examId) {
@@ -2853,7 +2903,7 @@ window.QUESTION_BANK = [
       questions: examQuestions,
       answers: {},
       flags: new Set(),
-      secondsLeft: 30 * 60,
+      secondsLeft: 60 * 60,
       submitted: false
     };
 
@@ -2880,11 +2930,12 @@ window.QUESTION_BANK = [
     const ss = String(s % 60).padStart(2, "0");
     const el = document.getElementById("exam-timer");
     el.textContent = `${mm}:${ss}`;
-    el.classList.toggle("danger", s <= 180);
+    el.classList.toggle("danger", s <= 300);
   }
 
   function renderExamQuestions() {
     const container = document.getElementById("exam-questions-container");
+    const totalQ = examSession.questions.length;
     container.innerHTML = examSession.questions
       .map((q, idx) => {
         const chosen = examSession.answers[idx];
@@ -2892,7 +2943,7 @@ window.QUESTION_BANK = [
         return `
         <article class="q-card" id="exam-q-${idx}">
           <div class="q-meta">
-            <span class="q-tag">${examSession.title} · Câu ${idx + 1}/20 · ${q.topicLabel}</span>
+            <span class="q-tag">${examSession.title} · Câu ${idx + 1}/${totalQ} · ${q.topicLabel}</span>
             <button class="flag-btn ${flagged ? "flagged" : ""}" data-fidx="${idx}">
               ${flagged ? "★ Đã đánh dấu" : "☆ Đánh dấu"}
             </button>
@@ -2973,7 +3024,8 @@ window.QUESTION_BANK = [
     examSession.questions.forEach((q, idx) => {
       if (examSession.answers[idx] === q.correctShuffledIdx) correctCount += 1;
     });
-    const score = (correctCount * 0.5).toFixed(1);
+    const totalQ = examSession.questions.length;
+    const score = ((correctCount / totalQ) * 10).toFixed(2);
 
     document.getElementById("exam-workspace").classList.add("hidden");
     const res = document.getElementById("exam-result");
@@ -2984,7 +3036,7 @@ window.QUESTION_BANK = [
         <div>
           <div class="exam-badge">KẾT QUẢ · ${examSession.title.toUpperCase()}</div>
           <div class="score-big">${score} / 10 điểm</div>
-          <p class="muted">Đúng <strong>${correctCount}/20</strong> câu (0,5 điểm/câu)</p>
+          <p class="muted">Đúng <strong>${correctCount}/${totalQ}</strong> câu</p>
         </div>
         <div style="display:flex;gap:10px;flex-wrap:wrap;">
           <button id="btn-retake-same" class="btn-primary">Làm lại ${examSession.title}</button>

@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
-  <link rel="stylesheet" href="styles.css?v=104" />
+  <link rel="stylesheet" href="styles.css?v=105" />
 </head>
 <body>
   <header class="topbar">
@@ -24,7 +24,7 @@
         <nav class="nav-tabs" role="tablist" aria-label="Chế độ học tập">
           <button class="nav-btn active" data-tab="guide" role="tab" aria-selected="true">Đề cương</button>
           <button class="nav-btn" data-tab="practice" role="tab" aria-selected="false">Luyện chuyên đề</button>
-          <button class="nav-btn" data-tab="exam" role="tab" aria-selected="false">Thi thử 30'</button>
+          <button class="nav-btn" data-tab="exam" role="tab" aria-selected="false">Thi thử 60'</button>
         </nav>
         <button id="btn-theme-toggle" class="btn-icon" aria-label="Chuyển giao diện Sáng/Tối" title="Chuyển Sáng / Tối">☀️</button>
       </div>
@@ -71,7 +71,7 @@
         <div class="exam-badge">FORMAT CHUẨN HNUE MATH 160 · 104 CÂU</div>
         <h2>Bộ Đề Thi Thử Trắc Nghiệm K76</h2>
         <p class="muted">
-          Mỗi đề gồm <strong>20 câu hỏi</strong> · Thời gian <strong>30 phút</strong> · Thang điểm <strong>10 (0,5 điểm/câu)</strong> · Không máy tính cầm tay. Sau khi nộp bài có đáp án &amp; <strong>lời giải chi tiết</strong> ngay bên dưới từng câu.
+          Mỗi đề gồm <strong>30 câu hỏi</strong> · Thời gian <strong>60 phút</strong> · Thang điểm <strong>10</strong> · Không máy tính cầm tay. Sau khi nộp bài có đáp án &amp; <strong>lời giải chi tiết</strong> ngay bên dưới từng câu.
         </p>
         <div id="exam-selector-grid" class="exam-selector-grid"></div>
       </div>
@@ -80,10 +80,10 @@
         <div class="exam-sticky-bar">
           <div class="timer-box">
             <span class="timer-label">Thời gian còn lại</span>
-            <span id="exam-timer" class="timer-value">30:00</span>
+            <span id="exam-timer" class="timer-value">60:00</span>
           </div>
           <div class="exam-progress-text">
-            Đã chọn: <strong id="exam-answered-count">0</strong>/20 câu
+            Đã chọn: <strong id="exam-answered-count">0</strong>/30 câu
           </div>
           <button id="btn-submit-exam" class="btn-primary">Nộp bài &amp; Chấm điểm</button>
         </div>
@@ -110,7 +110,7 @@
 
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
-  <script src="questions.js?v=104"></script>
-  <script src="app.js?v=104"></script>
+  <script src="questions.js?v=105"></script>
+  <script src="app.js?v=105"></script>
 </body>
 </html>
