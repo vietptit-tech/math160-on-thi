@@ -1,9 +1,14 @@
 (() => {
   const LETTERS = ["A", "B", "C", "D"];
-  const STORAGE_KEY = "math160_k76_progress_v2";
+  const STORAGE_KEY = "hnue_k76_multi_progress_v1";
+
+  const SUBJECTS = window.SUBJECTS_DATA || {};
+  const SUBJECT_IDS = Object.keys(SUBJECTS);
+  let activeSubjectId = localStorage.getItem("hnue_k76_active_subject") || SUBJECT_IDS[0] || "math160";
+  if (!SUBJECTS[activeSubjectId]) activeSubjectId = SUBJECT_IDS[0];
 
   let activeTopic = "all";
-  let practiceState = loadProgress();
+  let allProgress = loadProgress();
   let examSession = null;
   let timerInterval = null;
 
@@ -16,7 +21,16 @@
   }
 
   function saveProgress() {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(practiceState));
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(allProgress));
+  }
+
+  function getSubjectProgress() {
+    if (!allProgress[activeSubjectId]) allProgress[activeSubjectId] = {};
+    return allProgress[activeSubjectId];
+  }
+
+  function getSubject() {
+    return SUBJECTS[activeSubjectId];
   }
 
   function renderMath(el) {
@@ -49,7 +63,6 @@
     }));
     let arranged;
     if (deterministic) {
-      // Deterministic permutation based on question ID so fixed exams stay consistent
       const seed = q.id.split("").reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
       arranged = indexed.slice();
       for (let i = arranged.length - 1; i > 0; i--) {
@@ -66,16 +79,64 @@
     };
   }
 
-  const RAW_BANK = window.QUESTION_BANK || [];
-  const PREPARED_BANK = RAW_BANK.map((q) => prepareQuestion(q, true));
-  const BY_ID = new Map(RAW_BANK.map((q) => [q.id, q]));
+  function getPreparedBank() {
+    return (getSubject().questions || []).map((q) => prepareQuestion(q, true));
+  }
+
+  // Subject Bar
+  function renderSubjectBar() {
+    const bar = document.getElementById("subject-bar");
+    bar.innerHTML = SUBJECT_IDS.map((id) => {
+      const s = SUBJECTS[id];
+      const isAct = id === activeSubjectId;
+      return `
+      <button class="subject-pill ${isAct ? "active" : ""}" data-sid="${id}" aria-pressed="${isAct}">
+        <span>${s.icon} ${s.shortName}</span>
+        <span class="subject-count">${s.questions.length}</span>
+      </button>`;
+    }).join("");
+
+    bar.querySelectorAll(".subject-pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const sid = btn.dataset.sid;
+        if (sid === activeSubjectId) return;
+        activeSubjectId = sid;
+        localStorage.setItem("hnue_k76_active_subject", sid);
+        activeTopic = "all";
+        if (timerInterval) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+        }
+        examSession = null;
+        document.getElementById("exam-workspace").classList.add("hidden");
+        document.getElementById("exam-result").classList.add("hidden");
+        document.getElementById("exam-intro").classList.remove("hidden");
+        renderAllForSubject();
+      });
+    });
+  }
+
+  function updateHeaderAndMeta() {
+    const s = getSubject();
+    document.getElementById("brand-code").textContent = s.code;
+    document.getElementById("brand-title").textContent = `Ôn Thi ${s.name}`;
+    document.getElementById("guide-pill").textContent = `${s.code} · ${s.guideTopics.length} chuyên đề`;
+    document.getElementById("exam-intro-badge").textContent = `${s.code} · ${s.questions.length} CÂU`;
+    document.getElementById("exam-intro-title").textContent = `Đề Thi Thử · ${s.name}`;
+    document.getElementById("exam-intro-desc").innerHTML =
+      `Mỗi đề gồm <strong>${s.examQuestions} câu hỏi</strong> · Thời gian <strong>${s.examMinutes} phút</strong> · Thang điểm <strong>10</strong>. Sau khi nộp bài có đáp án &amp; <strong>lời giải chi tiết</strong> ngay bên dưới từng câu.`;
+  }
 
   // Navigation Tabs
   document.querySelectorAll(".nav-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
-      document.querySelectorAll(".nav-btn").forEach((b) => b.classList.remove("active"));
+      document.querySelectorAll(".nav-btn").forEach((b) => {
+        b.classList.remove("active");
+        b.setAttribute("aria-selected", "false");
+      });
       document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
       btn.classList.add("active");
+      btn.setAttribute("aria-selected", "true");
       const target = document.getElementById(`tab-${btn.dataset.tab}`);
       target.classList.add("active");
       renderMath(target);
@@ -85,7 +146,7 @@
   // 1. Render Guide
   function renderGuide() {
     const container = document.getElementById("guide-content");
-    container.innerHTML = (window.GUIDE_TOPICS || [])
+    container.innerHTML = (getSubject().guideTopics || [])
       .map(
         (t) => `
       <article class="guide-card">
@@ -100,29 +161,30 @@
   }
 
   // 2. Render Practice
-  function getUniqueTopics() {
+  function getUniqueTopics(bank) {
     const map = new Map();
-    PREPARED_BANK.forEach((q) => {
+    bank.forEach((q) => {
       if (!map.has(q.topic)) map.set(q.topic, q.topicLabel);
     });
     return Array.from(map.entries());
   }
 
-  function updatePracticeStats() {
-    const entries = Object.values(practiceState);
+  function updatePracticeStats(bank) {
+    const state = getSubjectProgress();
+    const entries = Object.values(state);
     const done = entries.length;
     const correct = entries.filter((e) => e.isCorrect).length;
     document.getElementById("stat-done").textContent = done;
     document.getElementById("stat-correct").textContent = `${correct}/${done}`;
     const fill = document.getElementById("practice-progress-fill");
-    if (fill && PREPARED_BANK.length > 0) {
-      fill.style.width = `${Math.round((done / PREPARED_BANK.length) * 100)}%`;
+    if (fill && bank.length > 0) {
+      fill.style.width = `${Math.round((done / bank.length) * 100)}%`;
     }
   }
 
-  function renderTopicFilters() {
+  function renderTopicFilters(bank) {
     const bar = document.getElementById("topic-filters");
-    const topics = [["all", `Tất cả (${PREPARED_BANK.length})`], ...getUniqueTopics()];
+    const topics = [["all", `Tất cả (${bank.length})`], ...getUniqueTopics(bank)];
     bar.innerHTML = topics
       .map(
         ([slug, label]) => `
@@ -135,22 +197,21 @@
     bar.querySelectorAll(".filter-chip").forEach((btn) => {
       btn.addEventListener("click", () => {
         activeTopic = btn.dataset.topic;
-        renderTopicFilters();
-        renderPracticeList();
+        renderTopicFilters(bank);
+        renderPracticeList(bank);
       });
     });
   }
 
-  function renderPracticeList() {
+  function renderPracticeList(bank) {
     const list = document.getElementById("practice-list");
+    const state = getSubjectProgress();
     const filtered =
-      activeTopic === "all"
-        ? PREPARED_BANK
-        : PREPARED_BANK.filter((q) => q.topic === activeTopic);
+      activeTopic === "all" ? bank : bank.filter((q) => q.topic === activeTopic);
 
     list.innerHTML = filtered
       .map((q, idx) => {
-        const saved = practiceState[q.id];
+        const saved = state[q.id];
         const answered = Boolean(saved);
         return `
         <article class="q-card" data-qid="${q.id}">
@@ -187,14 +248,14 @@
         const card = btn.closest(".q-card");
         const qid = card.dataset.qid;
         const chosenIdx = Number(btn.dataset.oidx);
-        const q = PREPARED_BANK.find((x) => x.id === qid);
-        practiceState[qid] = {
+        const q = bank.find((x) => x.id === qid);
+        state[qid] = {
           chosenIdx,
           isCorrect: chosenIdx === q.correctShuffledIdx
         };
         saveProgress();
-        updatePracticeStats();
-        renderPracticeList();
+        updatePracticeStats(bank);
+        renderPracticeList(bank);
       });
     });
 
@@ -202,16 +263,18 @@
   }
 
   document.getElementById("btn-reset-progress").addEventListener("click", () => {
-    practiceState = {};
+    allProgress[activeSubjectId] = {};
     saveProgress();
-    updatePracticeStats();
-    renderPracticeList();
+    const bank = getPreparedBank();
+    updatePracticeStats(bank);
+    renderPracticeList(bank);
   });
 
-  // 3. Exam Mode: Đề 1 -> Đề 5 + Đề ngẫu nhiên (30 câu / 60 phút)
+  // 3. Exam Mode
   function renderExamSelector() {
+    const s = getSubject();
     const grid = document.getElementById("exam-selector-grid");
-    const exams = window.EXAMS_LIST || [];
+    const exams = s.examsList || [];
     grid.innerHTML =
       exams
         .map(
@@ -225,7 +288,7 @@
       `
       <button class="exam-pick-btn random-pick" data-exam-id="random">
         <span class="exam-pick-title">Đề trộn ngẫu nhiên</span>
-        <span class="exam-pick-sub">30 câu · 60 phút (từ 104 câu)</span>
+        <span class="exam-pick-sub">${s.examQuestions} câu · ${s.examMinutes} phút (từ ${s.questions.length} câu)</span>
       </button>`;
 
     grid.querySelectorAll(".exam-pick-btn").forEach((btn) => {
@@ -233,30 +296,33 @@
     });
   }
 
-  function sampleBalancedExam() {
+  function sampleBalancedExam(rawBank, targetCount) {
     const byTopic = new Map();
-    RAW_BANK.forEach((q) => {
+    rawBank.forEach((q) => {
       if (!byTopic.has(q.topic)) byTopic.set(q.topic, []);
       byTopic.get(q.topic).push(q);
     });
+    const perTopic = Math.max(1, Math.floor(targetCount / Math.max(1, byTopic.size)));
     const picked = [];
     const leftovers = [];
     for (const arr of byTopic.values()) {
       const shuf = shuffleArray(arr);
-      picked.push(...shuf.slice(0, 5));
-      leftovers.push(...shuf.slice(5));
+      picked.push(...shuf.slice(0, perTopic));
+      leftovers.push(...shuf.slice(perTopic));
     }
-    const need = Math.max(0, 30 - picked.length);
+    const need = Math.max(0, targetCount - picked.length);
     picked.push(...shuffleArray(leftovers).slice(0, need));
-    return shuffleArray(picked).slice(0, 30).map((q) => prepareQuestion(q, false));
+    return shuffleArray(picked).slice(0, targetCount).map((q) => prepareQuestion(q, false));
   }
 
   function startExam(examId) {
     if (timerInterval) clearInterval(timerInterval);
-    const fixed = (window.EXAMS_LIST || []).find((e) => e.id === examId);
+    const s = getSubject();
+    const byId = new Map(s.questions.map((q) => [q.id, q]));
+    const fixed = (s.examsList || []).find((e) => e.id === examId);
     const examQuestions = fixed
-      ? fixed.questionIds.map((id) => prepareQuestion(BY_ID.get(id), true))
-      : sampleBalancedExam();
+      ? fixed.questionIds.map((id) => prepareQuestion(byId.get(id), true))
+      : sampleBalancedExam(s.questions, s.examQuestions);
 
     examSession = {
       examId,
@@ -264,7 +330,7 @@
       questions: examQuestions,
       answers: {},
       flags: new Set(),
-      secondsLeft: 60 * 60,
+      secondsLeft: s.examMinutes * 60,
       submitted: false
     };
 
@@ -354,8 +420,13 @@
 
   function renderExamNav() {
     const grid = document.getElementById("exam-nav-grid");
+    const totalQ = examSession.questions.length;
     const answeredCount = Object.keys(examSession.answers).length;
     document.getElementById("exam-answered-count").textContent = answeredCount;
+    const progressEl = document.querySelector(".exam-progress-text");
+    if (progressEl) {
+      progressEl.innerHTML = `Đã chọn: <strong id="exam-answered-count">${answeredCount}</strong>/${totalQ} câu`;
+    }
 
     grid.innerHTML = examSession.questions
       .map((_, idx) => {
@@ -395,7 +466,7 @@
     res.innerHTML = `
       <div class="result-banner">
         <div>
-          <div class="exam-badge">KẾT QUẢ · ${examSession.title.toUpperCase()}</div>
+          <div class="exam-badge">KẾT QUẢ · ${getSubject().code} · ${examSession.title.toUpperCase()}</div>
           <div class="score-big">${score} / 10 điểm</div>
           <p class="muted">Đúng <strong>${correctCount}/${totalQ}</strong> câu</p>
         </div>
@@ -462,12 +533,16 @@
     });
   }
 
-  // Initialize
-  window.addEventListener("load", () => {
+  function renderAllForSubject() {
+    renderSubjectBar();
+    updateHeaderAndMeta();
     renderGuide();
-    renderTopicFilters();
-    updatePracticeStats();
-    renderPracticeList();
+    const bank = getPreparedBank();
+    renderTopicFilters(bank);
+    updatePracticeStats(bank);
+    renderPracticeList(bank);
     renderExamSelector();
-  });
+  }
+
+  window.addEventListener("load", renderAllForSubject);
 })();
